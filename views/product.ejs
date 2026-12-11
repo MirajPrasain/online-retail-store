@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<p class="crumbs"><a href="/">Shop</a> › <%= p.category %></p>
+<div class="detail">
+  <div class="hero"><span><%= icon(p.sku) %></span></div>
+  <div>
+    <h1><%= p.name %></h1>
+    <div class="rating">
+      <% if (p.review_count > 0) { %><span class="stars"><%= stars(p.avg_rating) %></span> <%= p.avg_rating %> · <%= p.review_count %> review<%= p.review_count === 1 ? '' : 's' %>
+      <% } else { %><span class="muted">No reviews yet</span><% } %>
+    </div>
+    <p class="big price"><%= money(p.unit_price) %></p>
+    <p class="muted">SKU <%= p.sku %> · Sold by <%= p.supplier %></p>
+
+    <% if (p.stock_qty === 0) { %>
+      <p><span class="badge out">Out of stock</span></p>
+    <% } else { %>
+      <p><% if (p.stock_qty <= 10) { %><span class="badge low">Only <%= p.stock_qty %> left</span><% } else { %><span class="badge ok">In stock</span><% } %></p>
+      <form action="/cart/add" method="post" class="buy">
+        <input type="hidden" name="product_id" value="<%= p.product_id %>">
+        <label>Quantity
+          <select name="quantity">
+            <% for (let i = 1; i <= Math.min(p.stock_qty, 10); i++) { %><option value="<%= i %>"><%= i %></option><% } %>
+          </select>
+        </label>
+        <button class="btn">Add to cart</button>
+      </form>
+      <% if (!user) { %><p class="muted small">You will be asked to sign in.</p><% } %>
+    <% } %>
+  </div>
+</div>
+
+<section class="reviews">
+  <h2>Reviews</h2>
+  <% if (!reviews.length) { %><p class="muted">No reviews yet.</p><% } %>
+  <% reviews.forEach(r => { %>
+    <article class="review">
+      <div><span class="stars"><%= stars(r.rating) %></span> <strong><%= r.first_name %> <%= r.last_initial %>.</strong> <small class="muted"><%= date(r.reviewed_at) %></small></div>
+      <% if (r.comment) { %><p><%= r.comment %></p><% } %>
+    </article>
+  <% }) %>
+
+  <% if (canReview) { %>
+    <form action="/products/<%= p.product_id %>/review" method="post" class="panel review-form">
+      <h3><%= myReview ? 'Update your review' : 'Write a review' %></h3>
+      <label>Rating
+        <select name="rating" required>
+          <% for (let i = 5; i >= 1; i--) { %><option value="<%= i %>" <%= myReview && myReview.rating === i ? 'selected' : '' %>><%= i %> — <%= ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][i] %></option><% } %>
+        </select>
+      </label>
+      <label>Comment (optional)
+        <textarea name="comment" rows="3" maxlength="1000"><%= myReview && myReview.comment ? myReview.comment : '' %></textarea>
+      </label>
+      <button class="btn">Save review</button>
+    </form>
+  <% } else if (user) { %>
+    <p class="muted small">You can review this product once you have bought it.</p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,6 @@
+<div class="admin-nav">
+  <a href="/admin" class="<%= path.replace(/\/$/, '') === '/admin' ? 'on' : '' %>">Dashboard</a>
+  <a href="/admin/orders" class="<%= path.startsWith('/admin/orders') ? 'on' : '' %>">Orders</a>
+  <a href="/admin/products" class="<%= path.startsWith('/admin/products') ? 'on' : '' %>">Products</a>
+  <form action="/admin/logout" method="post" class="inline"><button class="link">Leave staff area</button></form>
+</div>

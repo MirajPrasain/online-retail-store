@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<%- include('../partials/admin-nav') %>
+<h1>Products</h1>
+<table class="table">
+  <thead><tr><th>SKU</th><th>Product</th><th>Category</th><th>Supplier</th><th>Price</th><th>Stock</th><th>Add stock</th></tr></thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.sku %></td>
+        <td><%= p.name %></td>
+        <td><%= p.category %></td>
+        <td><%= p.supplier %></td>
+        <td>
+          <form action="/admin/products/<%= p.product_id %>/price" method="post" class="inline-form">
+            <input type="number" name="unit_price" step="0.01" min="0.01" value="<%= p.unit_price %>" class="short" aria-label="Price of <%= p.name %>">
+            <button class="btn small ghost">Set</button>
+          </form>
+        </td>
+        <td><span class="badge <%= p.stock_qty === 0 ? 'out' : p.stock_qty <= 10 ? 'low' : 'ok' %>"><%= p.stock_qty %></span></td>
+        <td>
+          <form action="/admin/products/<%= p.product_id %>/restock" method="post" class="inline-form">
+            <input type="number" name="quantity" min="1" max="100000" placeholder="+" class="short" aria-label="Units to add to <%= p.name %>">
+            <button class="btn small ghost">Add</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<form action="/admin/products" method="post" class="panel stack">
+  <h3>Add a product</h3>
+  <div class="two">
+    <label>SKU <input name="sku" required maxlength="20" placeholder="KIT-005"></label>
+    <label>Name <input name="name" required maxlength="100"></label>
+  </div>
+  <div class="two">
+    <label>Category
+      <select name="category_id" required><% cats.forEach(c => { %><option value="<%= c.category_id %>"><%= c.name %></option><% }) %></select>
+    </label>
+    <label>Supplier
+      <select name="supplier_id" required><% sups.forEach(s => { %><option value="<%= s.supplier_id %>"><%= s.name %></option><% }) %></select>
+    </label>
+  </div>
+  <div class="two">
+    <label>Price (USD) <input type="number" name="unit_price" step="0.01" min="0.01" required></label>
+    <label>Starting stock <input type="number" name="stock_qty" min="0" value="0" required></label>
+  </div>
+  <button class="btn">Add product</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Online Retail</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">Online<span>Retail</span></a>
+    <form class="search" action="/" method="get">
+      <input type="search" name="q" placeholder="Search products" value="<%= typeof q !== 'undefined' ? q : '' %>" aria-label="Search products">
+    </form>
+    <nav>
+      <a href="/">Shop</a>
+      <% if (user) { %>
+        <a href="/orders">Orders</a>
+        <a href="/cart">Cart<% if (cartCount > 0) { %> <span class="pill"><%= cartCount %></span><% } %></a>
+        <a href="/account"><%= user.first_name %></a>
+        <form action="/logout" method="post" class="inline"><button class="link">Sign out</button></form>
+      <% } else { %>
+        <a href="/login">Sign in</a>
+        <a class="btn small" href="/register">Create account</a>
+      <% } %>
+      <% if (isAdmin) { %><a href="/admin" class="staff">Staff</a><% } %>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <% if (flash) { %><div class="flash <%= flash.type %>" role="status"><%= flash.message %></div><% } %>

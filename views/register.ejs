@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>Create your account</h1>
+  <p class="muted">This is a class demo. Please use made-up details, not real personal information.</p>
+  <form action="/register" method="post" class="panel stack">
+    <div class="two">
+      <label>First name <input name="first_name" required maxlength="50" value="<%= form.first_name || '' %>"></label>
+      <label>Last name <input name="last_name" required maxlength="50" value="<%= form.last_name || '' %>"></label>
+    </div>
+    <label>Email <input type="email" name="email" required maxlength="100" value="<%= form.email || '' %>"></label>
+    <label>Phone (optional) <input name="phone" maxlength="20" value="<%= form.phone || '' %>"></label>
+    <button class="btn">Create account</button>
+    <p class="muted small">Already registered? <a href="/login">Sign in</a>.</p>
+  </form>
+</div>
+<%- include('partials/footer') %>

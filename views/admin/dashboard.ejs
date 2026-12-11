@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<%- include('../partials/admin-nav') %>
+<h1>Dashboard</h1>
+<div class="kpis">
+  <div class="panel kpi"><small>Revenue</small><strong><%= money(kpi.revenue) %></strong></div>
+  <div class="panel kpi"><small>Orders (not cancelled)</small><strong><%= kpi.orders %></strong></div>
+  <div class="panel kpi"><small>Paid, to ship</small><strong><a href="/admin/orders?status=paid"><%= kpi.to_ship %></a></strong></div>
+  <div class="panel kpi"><small>Awaiting payment</small><strong><a href="/admin/orders?status=pending"><%= kpi.unpaid %></a></strong></div>
+</div>
+
+<div class="two-col">
+  <div>
+    <h3>Monthly sales</h3>
+    <div class="panel bars">
+      <% monthly.forEach(m => { %>
+        <div class="bar-row">
+          <span><%= m.month %></span>
+          <div class="track"><i style="width: <%= Math.max(2, Math.round(Number(m.revenue) / maxRevenue * 100)) %>%"></i></div>
+          <span class="num"><%= money(m.revenue) %> <small class="muted">(<%= m.orders %> order<%= m.orders === 1 ? '' : 's' %>)</small></span>
+        </div>
+      <% }) %>
+      <% if (!monthly.length) { %><p class="muted">No sales yet.</p><% } %>
+    </div>
+
+    <h3>Top products by revenue</h3>
+    <table class="table compact">
+      <thead><tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+      <tbody><% top.forEach(t => { %><tr><td><%= t.name %></td><td class="num"><%= t.units %></td><td class="num"><%= money(t.revenue) %></td></tr><% }) %></tbody>
+    </table>
+  </div>
+
+  <div>
+    <h3>Low stock (10 or fewer)</h3>
+    <table class="table compact">
+      <thead><tr><th>Product</th><th class="num">In stock</th></tr></thead>
+      <tbody>
+        <% low.forEach(l => { %><tr><td><%= l.name %> <small class="muted"><%= l.sku %></small></td><td class="num"><span class="badge <%= l.stock_qty === 0 ? 'out' : 'low' %>"><%= l.stock_qty %></span></td></tr><% }) %>
+        <% if (!low.length) { %><tr><td colspan="2" class="muted">Nothing is running low.</td></tr><% } %>
+      </tbody>
+    </table>
+    <p class="small"><a href="/admin/products">Restock products</a></p>
+
+    <h3>Never sold</h3>
+    <table class="table compact">
+      <thead><tr><th>Product</th><th class="num">In stock</th></tr></thead>
+      <tbody>
+        <% unsold.forEach(u => { %><tr><td><%= u.name %> <small class="muted"><%= u.sku %></small></td><td class="num"><%= u.stock_qty %></td></tr><% }) %>
+        <% if (!unsold.length) { %><tr><td colspan="2" class="muted">Every product has sold at least once.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<h1>Your cart</h1>
+<% if (!lines.length) { %>
+  <p class="empty">Your cart is empty. <a href="/">Find something you like</a>.</p>
+<% } else { %>
+  <% if (problem) { %><div class="flash error">Some items are no longer available in the quantity you chose. Lower the quantity to continue.</div><% } %>
+  <table class="table">
+    <thead><tr><th>Product</th><th class="num">Price</th><th>Quantity</th><th class="num">Total</th><th></th></tr></thead>
+    <tbody>
+      <% lines.forEach(l => { %>
+        <tr>
+          <td><a href="/products/<%= l.product_id %>"><%= icon(l.sku) %> <%= l.name %></a>
+            <% if (l.quantity > l.stock_qty) { %><div class="warn small">Only <%= l.stock_qty %> in stock</div><% } %></td>
+          <td class="num"><%= money(l.unit_price) %></td>
+          <td>
+            <form action="/cart/update" method="post" class="qty">
+              <input type="hidden" name="product_id" value="<%= l.product_id %>">
+              <input type="number" name="quantity" value="<%= l.quantity %>" min="0" max="99" aria-label="Quantity of <%= l.name %>">
+              <button class="btn small ghost">Update</button>
+            </form>
+          </td>
+          <td class="num"><%= money(l.line_total) %></td>
+          <td>
+            <form action="/cart/remove" method="post"><input type="hidden" name="product_id" value="<%= l.product_id %>"><button class="link danger">Remove</button></form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+    <tfoot><tr><td colspan="3" class="num">Subtotal</td><td class="num"><strong><%= money(subtotal) %></strong></td><td></td></tr></tfoot>
+  </table>
+  <p class="actions">
+    <a class="btn ghost" href="/">Keep shopping</a>
+    <% if (problem) { %><button class="btn" disabled>Checkout</button><% } else { %><a class="btn" href="/checkout">Checkout</a><% } %>
+  </p>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<h1>Your orders</h1>
+<% if (!orders.length) { %>
+  <p class="empty">You have not placed any orders yet. <a href="/">Start shopping</a>.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Status</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><a href="/orders/<%= o.order_id %>">#<%= o.order_id %></a></td>
+          <td><%= date(o.order_date) %></td>
+          <td><%= o.items %></td>
+          <td><span class="status <%= o.status %>"><%= o.status %></span></td>
+          <td class="num"><%= money(o.total) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Categories</h3>
+    <ul class="cats">
+      <li><a href="/?sort=<%= sort %>" class="<%= !selected ? 'on' : '' %>">All products</a></li>
+      <% tops.forEach(t => { %>
+        <li>
+          <a href="/?category=<%= t.category_id %>&sort=<%= sort %>" class="<%= selected === t.category_id ? 'on' : '' %>"><%= t.name %> <small><%= t.total %></small></a>
+          <% if (t.children.length) { %>
+            <ul>
+              <% t.children.forEach(k => { %>
+                <li><a href="/?category=<%= k.category_id %>&sort=<%= sort %>" class="<%= selected === k.category_id ? 'on' : '' %>"><%= k.name %> <small><%= k.direct_count %></small></a></li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <h1><%= q ? `Results for “${q}”` : 'Shop' %> <small><%= products.length %> products</small></h1>
+      <form method="get" action="/" class="sort">
+        <% if (selected) { %><input type="hidden" name="category" value="<%= selected %>"><% } %>
+        <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+        <label>Sort
+          <select name="sort" onchange="this.form.submit()">
+            <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+            <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Best rated</option>
+          </select>
+        </label>
+        <noscript><button class="btn small">Apply</button></noscript>
+      </form>
+    </div>
+
+    <% if (!products.length) { %>
+      <p class="empty">No products match. <a href="/">See everything</a>.</p>
+    <% } else { %>
+      <div class="grid">
+        <% products.forEach(p => { %>
+          <a class="card product" href="/products/<%= p.product_id %>">
+            <div class="thumb"><span><%= icon(p.sku) %></span></div>
+            <div class="body">
+              <div class="cat"><%= p.category %></div>
+              <h3><%= p.name %></h3>
+              <div class="rating">
+                <% if (p.review_count > 0) { %><span class="stars"><%= stars(p.avg_rating) %></span> <small><%= p.avg_rating %> (<%= p.review_count %>)</small>
+                <% } else { %><small class="muted">No reviews yet</small><% } %>
+              </div>
+              <div class="row">
+                <strong class="price"><%= money(p.unit_price) %></strong>
+                <% if (p.stock_qty === 0) { %><span class="badge out">Out of stock</span>
+                <% } else if (p.stock_qty <= 10) { %><span class="badge low">Only <%= p.stock_qty %> left</span>
+                <% } else { %><span class="badge ok">In stock</span><% } %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/footer') %>

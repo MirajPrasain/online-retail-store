@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+<p class="crumbs"><a href="/orders">Orders</a> › #<%= order.order_id %></p>
+<h1>Order #<%= order.order_id %> <span class="status <%= order.status %>"><%= order.status %></span></h1>
+<p class="muted">Placed <%= date(order.order_date) %> · Ships to <%= order.street %>, <%= order.city %>, <%= order.state %> <%= order.postal_code %></p>
+
+<% if (order.status === 'pending') { %>
+  <div class="panel pay">
+    <h3>Payment due: <%= money(order.total) %></h3>
+    <form action="/orders/<%= order.order_id %>/pay" method="post" class="inline-form">
+      <label>Pay with
+        <select name="method">
+          <option value="card">Credit or debit card</option>
+          <option value="paypal">PayPal</option>
+          <option value="giftcard">Gift card</option>
+        </select>
+      </label>
+      <button class="btn">Pay <%= money(order.total) %></button>
+    </form>
+    <p class="muted small">Demo store: no card details are collected. Only the method and amount are recorded.</p>
+    <form action="/orders/<%= order.order_id %>/cancel" method="post"><button class="link danger">Cancel this order</button></form>
+  </div>
+<% } %>
+
+<table class="table">
+  <thead><tr><th>Product</th><th class="num">Price paid</th><th class="num">Qty</th><th class="num">Total</th></tr></thead>
+  <tbody>
+    <% items.forEach(i => { %>
+      <tr>
+        <td><a href="/products/<%= i.product_id %>"><%= icon(i.sku) %> <%= i.name %></a></td>
+        <td class="num"><%= money(i.unit_price) %></td>
+        <td class="num"><%= i.quantity %></td>
+        <td class="num"><%= money(i.line_total) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+  <tfoot><tr><td colspan="3" class="num">Order total</td><td class="num"><strong><%= money(order.total) %></strong></td></tr></tfoot>
+</table>
+
+<div class="two-col">
+  <div class="panel">
+    <h3>Payment</h3>
+    <% if (!payments.length) { %><p class="muted">No payment recorded.</p><% } %>
+    <% payments.forEach(p => { %><p><%= money(p.amount) %> by <%= p.method %> on <%= date(p.paid_at) %></p><% }) %>
+  </div>
+  <div class="panel">
+    <h3>Shipping</h3>
+    <% if (!shipment) { %><p class="muted">Not shipped yet.</p>
+    <% } else { %>
+      <p><%= shipment.carrier %> · tracking <strong><%= shipment.tracking_no %></strong></p>
+      <p>Shipped <%= date(shipment.shipped_at) %><%= shipment.delivered_at ? ' · Delivered ' + date(shipment.delivered_at) : ' · On its way' %></p>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

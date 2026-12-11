@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<div class="narrow">
+  <h1>Staff sign in</h1>
+  <form action="/admin/login" method="post" class="panel stack">
+    <label>Staff password <input type="password" name="password" required autofocus></label>
+    <button class="btn">Sign in</button>
+    <p class="muted small">For store staff. The password is set by whoever runs the store.</p>
+  </form>
+</div>
+<%- include('../partials/footer') %>

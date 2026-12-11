@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1>Your account</h1>
+<div class="two-col">
+  <div>
+    <div class="panel">
+      <h3><%= user.first_name %> <%= user.last_name %></h3>
+      <p class="muted"><%= user.email %></p>
+      <p><strong><%= summary.orders %></strong> order<%= summary.orders === 1 ? '' : 's' %> · <strong><%= money(summary.spent) %></strong> spent (cancelled orders excluded)</p>
+      <p><a href="/orders">View your orders</a></p>
+    </div>
+    <h3>Saved addresses</h3>
+    <% if (!addresses.length) { %><p class="muted">You have no saved addresses yet.</p><% } %>
+    <% addresses.forEach(a => { %>
+      <div class="panel"><%= a.street %><br><%= a.city %>, <%= a.state %> <%= a.postal_code %></div>
+    <% }) %>
+  </div>
+  <div><%- include('partials/address-form') %></div>
+</div>
+<%- include('partials/footer') %>

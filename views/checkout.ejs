@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<h1>Checkout</h1>
+<div class="two-col">
+  <div>
+    <h3>Delivery address</h3>
+    <% if (!addresses.length) { %>
+      <p class="muted">Add a delivery address to continue.</p>
+      <%- include('partials/address-form', { returnTo: 'checkout' }) %>
+    <% } else { %>
+      <form action="/checkout" method="post" class="stack">
+        <% addresses.forEach((a, i) => { %>
+          <label class="panel choice">
+            <input type="radio" name="address_id" value="<%= a.address_id %>" <%= i === 0 ? 'checked' : '' %>>
+            <span><%= a.street %><br><%= a.city %>, <%= a.state %> <%= a.postal_code %></span>
+          </label>
+        <% }) %>
+        <button class="btn">Place order</button>
+        <p class="muted small">You will choose how to pay on the next page.</p>
+      </form>
+      <details class="more"><summary>Use a different address</summary><%- include('partials/address-form', { returnTo: 'checkout' }) %></details>
+    <% } %>
+  </div>
+  <div>
+    <h3>Order summary</h3>
+    <div class="panel">
+      <% lines.forEach(l => { %>
+        <div class="line"><span><%= l.quantity %> × <%= l.name %></span><span><%= money(l.line_total) %></span></div>
+      <% }) %>
+      <div class="line total"><span>Total</span><span><%= money(subtotal) %></span></div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

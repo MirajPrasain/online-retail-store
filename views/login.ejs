@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>Sign in</h1>
+  <form action="/login" method="post" class="panel stack">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Email
+      <input type="email" name="email" required autofocus placeholder="you@example.com">
+    </label>
+    <button class="btn">Sign in</button>
+    <p class="muted small">Demo store: signing in needs only an email, because the database keeps no passwords (see the project report). New here? <a href="/register">Create an account</a>.</p>
+  </form>
+
+  <h3>Try a demo customer</h3>
+  <div class="panel demo">
+    <% demo.forEach(c => { %>
+      <form action="/login" method="post">
+        <input type="hidden" name="next" value="<%= next %>">
+        <input type="hidden" name="email" value="<%= c.email %>">
+        <button class="link"><%= c.first_name %> <%= c.last_name %></button> <small class="muted"><%= c.email %></small>
+      </form>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/footer') %>

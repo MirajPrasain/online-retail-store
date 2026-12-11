@@ -1,0 +1,21 @@
+{
+  "name": "online-retail-app",
+  "version": "1.0.0",
+  "description": "A working online store on the PostgreSQL schema from the Online Retail Application Database report",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:start": "bash scripts/db.sh start",
+    "db:stop": "bash scripts/db.sh stop",
+    "db:reset": "bash scripts/db.sh reset",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1"
+  }
+}

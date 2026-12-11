@@ -1,0 +1,11 @@
+<form action="/account/addresses" method="post" class="panel stack">
+  <h3>Add an address</h3>
+  <% if (typeof returnTo !== 'undefined') { %><input type="hidden" name="return" value="<%= returnTo %>"><% } %>
+  <label>Street <input name="street" required maxlength="100"></label>
+  <div class="two">
+    <label>City <input name="city" required maxlength="50"></label>
+    <label>State <input name="state" required maxlength="2" minlength="2" pattern="[A-Za-z]{2}" placeholder="NJ"></label>
+  </div>
+  <label>ZIP code <input name="postal_code" required maxlength="10"></label>
+  <button class="btn">Save address</button>
+</form>
